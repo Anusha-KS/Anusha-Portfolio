@@ -14,11 +14,9 @@ const Contact = () => {
         e.preventDefault();
         setStatus({ isSubmitting: true, message: '', type: '' });
 
-        // IMPORTANT: You will need to replace these with your actual EmailJS credentials
-        // Sign up at https://www.emailjs.com/
-        const SERVICE_ID = "service_17cnufk";
-        const TEMPLATE_ID = "template_bi9hfcs";
-        const PUBLIC_KEY = "RUeaEARu0iJKW3WLt";
+        const SERVICE_ID = import.meta.env.VITE_EMAIL_SERVICE_ID;
+        const TEMPLATE_ID = import.meta.env.VITE_EMAIL_TEMPLATE_ID;
+        const PUBLIC_KEY = import.meta.env.VITE_EMAIL_PUBLIC_KEY;
 
         emailjs.send(
             SERVICE_ID,
